@@ -42,7 +42,7 @@ data "aws_iam_policy_document" "github_actions_deploy_permissions" {
   statement {
     effect = "Allow"
 
-    
+
     actions = [
       # needed to run aws eks update-kubeconfig in Github Actions pipeline
       "eks:DescribeCluster"

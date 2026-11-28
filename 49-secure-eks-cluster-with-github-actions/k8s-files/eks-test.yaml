@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: eks-test-nginx
+  name: eks-test
   labels:
     app: my-app
 spec:
@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: my-app
-        image: image_in_ECR
+        image: IMAGE_IN_ECR
         ports:
           - containerPort: 80
 

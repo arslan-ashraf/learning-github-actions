@@ -2,9 +2,9 @@
 # principal_arn) to a specific EKS cluster (through cluster_name) 
 # so it can authenticate to and use kubernetes APIs
 resource "aws_eks_access_entry" "github_actions_eks_access" {
-  cluster_name      = local.eks_cluster_name
-  principal_arn     = aws_iam_role.github_actions_role.arn
-  type              = "STANDARD"
+  cluster_name  = local.eks_cluster_name
+  principal_arn = aws_iam_role.github_actions_role.arn
+  type          = "STANDARD"
 }
 
 
@@ -22,6 +22,7 @@ resource "aws_eks_access_policy_association" "github_actions_eks_permissions" {
   policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSEditPolicy"
 
   # permissions scope, cluster-wide or namespace-wide
+  # namespace must exist
   access_scope {
     type = "namespace"
 
