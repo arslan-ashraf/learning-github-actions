@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: my-app
-        image: <image_in_ECR>
+        image: image_in_ECR
         ports:
           - containerPort: 80
 

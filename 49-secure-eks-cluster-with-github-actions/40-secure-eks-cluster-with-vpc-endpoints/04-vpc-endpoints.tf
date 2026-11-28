@@ -23,8 +23,8 @@ locals {
     # "elasticloadbalancing" = "com.amazonaws.${var.aws_region}.elasticloadbalancing"
     
     # "sts"         = "com.amazonaws.${var.aws_region}.sts"
-    # "logs"        = "com.amazonaws.${var.aws_region}.logs"
-    # "autoscaling" = "com.amazonaws.${var.aws_region}.autoscaling"
+    # "logs"        = "com.amazonaws.${var.aws_region}.logs"          # cloudwatch logs
+    # "autoscaling" = "com.amazonaws.${var.aws_region}.autoscaling"   # scale managed node groups
     # "ssm"         = "com.amazonaws.${var.aws_region}.ssm"           # connect to private nodes
     # "ssmessages"  = "com.amazonaws.${var.aws_region}.ssmessages"
     # "ec2messages" = "com.amazonaws.${var.aws_region}.ec2messages"

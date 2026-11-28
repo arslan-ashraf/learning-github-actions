@@ -5,7 +5,7 @@ on:
     # branches:
     #   - main
     paths:
-      - '.github/workflows/connect-with-aws.yaml'
+      - '.github/workflows/lab-48-connect-with-aws.yaml'
 
   # run manually from Github console
   workflow_dispatch:
