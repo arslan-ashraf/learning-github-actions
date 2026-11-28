@@ -8,12 +8,12 @@ resource "aws_eks_access_entry" "github_actions_eks_access" {
 }
 
 
-# aws_eks_access_policy_association attaches an aws managed k8s permissions
-# policy to an existing aws_eks_access_entry, defining what that IAM 
-# user or role is actually allowed to do inside the cluster
+# aws_eks_access_policy_association attaches an aws managed k8s 
+# permissions policy to an existing aws_eks_access_entry, defining what  
+# that IAM user or role is actually allowed to do inside the cluster
 # aws_eks_access_entry handles authentication (who can enter the cluster)
 # aws_eks_access_policy_association handles authorization (what they can do)
-resource "aws_eks_access_policy_association" "github_actions_eks_access_policy" {
+resource "aws_eks_access_policy_association" "github_actions_eks_permissions" {
   cluster_name  = local.eks_cluster_name
   principal_arn = aws_iam_role.github_actions_role.arn
 
