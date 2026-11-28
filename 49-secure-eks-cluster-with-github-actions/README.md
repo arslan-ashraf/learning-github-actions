@@ -29,7 +29,7 @@ kubectl apply -f eks-test.yaml
 4. Now, exec into the Nginx pod:
 
 ```
-kubectl exec -i deployment/eks-test-nginx -- //bin/sh
+kubectl exec -i deployment/eks-test -- //bin/sh
 ```
 
 and print the `index.html` file:
