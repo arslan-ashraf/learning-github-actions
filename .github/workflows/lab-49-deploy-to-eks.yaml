@@ -111,7 +111,7 @@ jobs:
       - name: Deploy application
         run: |
           sed "s|IMAGE_IN_ECR|$IMAGE_URI|g" \
-            k8s-files/eks-test.yaml \
+            49-secure-eks-cluster-with-github-actions/k8s-files/eks-test.yaml \
             > /tmp/eks-test.yaml
 
           kubectl apply -f /tmp/eks-test.yaml
@@ -119,7 +119,7 @@ jobs:
       # -----------------------------------------
       # step 8: verify deployment
       # -----------------------------------------
-      - name: Wait for deployment
+      - name: Verify deployment
         run: |
           kubectl rollout status deployment/eks-test --timeout=180s
 
