@@ -82,7 +82,7 @@ jobs:
 
           pwd
 
-          docker build -t $IMAGE_URI ./app
+          docker build -t $IMAGE_URI ./49-secure-eks-cluster-with-github-actions/app
 
           docker push $IMAGE_URI
 
