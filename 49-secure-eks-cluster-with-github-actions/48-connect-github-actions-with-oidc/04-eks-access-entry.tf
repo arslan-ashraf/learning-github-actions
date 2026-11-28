@@ -21,6 +21,7 @@ resource "aws_eks_access_policy_association" "github_actions_eks_access_policy" 
   # however, its permissions are quite broad
   policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSEditPolicy"
 
+  # permissions scope, cluster-wide or namespace-wide
   access_scope {
     type = "namespace"
 
