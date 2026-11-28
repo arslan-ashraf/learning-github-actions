@@ -80,56 +80,54 @@ jobs:
           ECR_REGISTRY=$AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
           IMAGE_URI=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
 
-          pwd
-
           docker build -t $IMAGE_URI ./49-secure-eks-cluster-with-github-actions/app
 
           docker run --rm $IMAGE_URI \
             cat /usr/share/nginx/html/index.html
 
-      #     docker push $IMAGE_URI
+          docker push $IMAGE_URI
 
-      #     echo "IMAGE_URI=$IMAGE_URI" >> $GITHUB_ENV
+          echo "IMAGE_URI=$IMAGE_URI" >> $GITHUB_ENV
 
-      # # -----------------------------------------
-      # # step 5: configure EKS access
-      # # -----------------------------------------
-      # - name: Configure EKS access
-      #   run: |
-      #     aws eks update-kubeconfig \
-      #       --region $AWS_REGION \
-      #       --name $EKS_CLUSTER_NAME
+      # -----------------------------------------
+      # step 5: configure EKS access
+      # -----------------------------------------
+      - name: Configure EKS access
+        run: |
+          aws eks update-kubeconfig \
+            --region $AWS_REGION \
+            --name $EKS_CLUSTER_NAME
 
-      # # -----------------------------------------
-      # # step 6: install kubectl 
-      # # -----------------------------------------
-      # - name: Install kubectl
-      #   uses: azure/setup-kubectl@v5
-      #   with:
-      #     version: 'v1.35.0'
+      # -----------------------------------------
+      # step 6: install kubectl 
+      # -----------------------------------------
+      - name: Install kubectl
+        uses: azure/setup-kubectl@v5
+        with:
+          version: 'v1.35.0'
 
-      # # -----------------------------------------
-      # # step 7: deploy application to EKS
-      # # -----------------------------------------
-      # - name: Deploy application
-      #   run: |
-      #     sed "s|IMAGE_IN_ECR|$IMAGE_URI|g" \
-      #       49-secure-eks-cluster-with-github-actions/k8s-files/eks-test.yaml \
-      #       > /tmp/eks-test.yaml
+      # -----------------------------------------
+      # step 7: deploy application to EKS
+      # -----------------------------------------
+      - name: Deploy application
+        run: |
+          sed "s|IMAGE_IN_ECR|$IMAGE_URI|g" \
+            49-secure-eks-cluster-with-github-actions/k8s-files/eks-test.yaml \
+            > /tmp/eks-test.yaml
 
-      #     kubectl apply -f /tmp/eks-test.yaml
+          kubectl apply -f /tmp/eks-test.yaml
 
-      # # -----------------------------------------
-      # # step 8: verify deployment
-      # # -----------------------------------------
-      # - name: Verify deployment
-      #   run: |
-      #     kubectl rollout status deployment/eks-test --timeout=180s
+      # -----------------------------------------
+      # step 8: verify deployment
+      # -----------------------------------------
+      - name: Verify deployment
+        run: |
+          kubectl rollout status deployment/eks-test --timeout=180s
 
-      # - name: Verify Kubernetes resources
-      #   run: |
-      #     kubectl get deployments
-      #     kubectl get pods
-      #     kubectl get services
-      #     kubectl exec -i deployment/eks-test -- //bin/sh
-      #     cat /usr/share/nginx/html/index.html
+      - name: Verify Kubernetes resources
+        run: |
+          kubectl get deployments
+          kubectl get pods
+          kubectl get services
+          kubectl exec -i deployment/eks-test -- //bin/sh
+          cat /usr/share/nginx/html/index.html
