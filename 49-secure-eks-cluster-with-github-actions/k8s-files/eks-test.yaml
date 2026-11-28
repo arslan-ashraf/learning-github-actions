@@ -17,6 +17,7 @@ spec:
       containers:
       - name: my-app
         image: IMAGE_IN_ECR
+        imagePullPolicy: Always
         ports:
           - containerPort: 80
 

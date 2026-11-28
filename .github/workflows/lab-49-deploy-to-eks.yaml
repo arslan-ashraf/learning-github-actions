@@ -115,6 +115,8 @@ jobs:
             49-secure-eks-cluster-with-github-actions/k8s-files/eks-test.yaml \
             > /tmp/eks-test.yaml
 
+          cat /tmp/eks-test.yaml
+
           kubectl apply -f /tmp/eks-test.yaml
 
       # -----------------------------------------
@@ -128,6 +130,7 @@ jobs:
         run: |
           kubectl get deployments
           kubectl get pods
+          kubectl describe pods -l app=my-app
           kubectl get services
-          kubectl exec -i deployment/eks-test -- //bin/sh
-          cat /usr/share/nginx/html/index.html
+          kubectl exec -i deployment/eks-test -- \
+            cat /usr/share/nginx/html/index.html
