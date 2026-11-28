@@ -18,7 +18,21 @@ spec:
       - name: my-app
         image: <image_in_ECR>
         ports:
-        - containerPort: 80
+          - containerPort: 80
+          
+        readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 10
+          periodSeconds: 20
         
 ---
 apiVersion: v1
