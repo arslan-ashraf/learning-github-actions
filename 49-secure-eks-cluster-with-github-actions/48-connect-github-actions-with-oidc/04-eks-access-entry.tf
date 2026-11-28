@@ -26,7 +26,8 @@ resource "aws_eks_access_policy_association" "github_actions_eks_permissions" {
     type = "namespace"
 
     namespaces = [
-      "default"
+      "default",
+      # "production"
     ]
   }
 
