@@ -1,12 +1,11 @@
-
 name: Build and Deploy to EKS
 
 on:
   push:
     # branches:
     #   - main
-    # paths:
-    #   - '.github/workflows/lab-49-deploy-to-eks.yaml'
+    paths:
+      - '.github/workflows/lab-49-deploy-to-eks.yaml'
 
   workflow_dispatch:
 
@@ -80,6 +79,8 @@ jobs:
           AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
           ECR_REGISTRY=$AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
           IMAGE_URI=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+
+          pwd
 
           docker build -t $IMAGE_URI ./app
 
