@@ -1,3 +1,6 @@
+# EKS access entry links an IAM principal (user or role through principal_arn)
+# to a specific EKS cluster (through cluster_name) so it can authenticate
+# to and use kubernetes APIs
 resource "aws_eks_access_entry" "github_actions_eks_access" {
   cluster_name      = local.eks_cluster_name
   principal_arn     = aws_iam_role.github_actions_role.arn
@@ -8,7 +11,8 @@ resource "aws_eks_access_policy_association" "github_actions_eks_access_policy" 
   cluster_name  = local.eks_cluster_name
   principal_arn = aws_iam_role.github_actions_role.arn
 
-  # authorize kubernetes operations
+  # aws managed k8s permission policy, it authorizes k8s operations
+  # however, its permissions are quite broad
   policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSEditPolicy"
 
   access_scope {
